@@ -1,0 +1,417 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Rajdhani:wght@400;600&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  #expo-root {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: #020b18;
+    position: relative;
+    overflow: hidden;
+    font-family: 'Rajdhani', sans-serif;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .grid-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(0,200,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,200,255,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    animation: gridMove 6s linear infinite;
+  }
+  @keyframes gridMove {
+    from { background-position: 0 0; }
+    to { background-position: 40px 40px; }
+  }
+
+  .ripple {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(0,200,255,0.15);
+    animation: rippleOut 4s ease-out infinite;
+  }
+  .ripple:nth-child(1) { width: 200px; height: 200px; bottom: -100px; right: -100px; animation-delay: 0s; }
+  .ripple:nth-child(2) { width: 350px; height: 350px; bottom: -175px; right: -175px; animation-delay: 1s; }
+  .ripple:nth-child(3) { width: 500px; height: 500px; bottom: -250px; right: -250px; animation-delay: 2s; }
+  @keyframes rippleOut {
+    0% { opacity: 0.6; transform: scale(0.9); }
+    100% { opacity: 0; transform: scale(1.1); }
+  }
+
+  .slides { position: absolute; inset: 0; }
+
+  .slide {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    padding: 4% 6%;
+  }
+  .slide.active { opacity: 1; }
+
+  .s1-logo {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(48px, 8vw, 80px);
+    font-weight: 700;
+    color: #00c8ff;
+    letter-spacing: 0.15em;
+    text-shadow: 0 0 40px rgba(0,200,255,0.5);
+    animation: pulseGlow 2s ease-in-out infinite;
+  }
+  @keyframes pulseGlow {
+    0%, 100% { text-shadow: 0 0 30px rgba(0,200,255,0.4); }
+    50% { text-shadow: 0 0 60px rgba(0,200,255,0.9); }
+  }
+  .s1-subtitle {
+    font-size: clamp(14px, 2.2vw, 22px);
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-top: 10px;
+  }
+  .s1-tagline {
+    margin-top: 28px;
+    font-size: clamp(13px, 1.8vw, 18px);
+    color: #00c8ff;
+    letter-spacing: 0.1em;
+    border-top: 1px solid rgba(0,200,255,0.3);
+    padding-top: 18px;
+    text-align: center;
+  }
+
+  .slide-title {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(18px, 3.5vw, 38px);
+    font-weight: 700;
+    color: #00c8ff;
+    text-align: center;
+    margin-bottom: 18px;
+  }
+  .slide-body {
+    font-size: clamp(12px, 1.8vw, 18px);
+    color: rgba(255,255,255,0.8);
+    text-align: center;
+    line-height: 1.7;
+    max-width: 80%;
+  }
+  .pill-row {
+    display: flex; gap: 12px; flex-wrap: wrap;
+    justify-content: center; margin-top: 20px;
+  }
+  .pill {
+    padding: 6px 18px;
+    border: 1px solid rgba(0,200,255,0.4);
+    border-radius: 100px;
+    font-size: clamp(11px, 1.4vw, 14px);
+    color: #00c8ff;
+    letter-spacing: 0.05em;
+    background: rgba(0,200,255,0.07);
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    width: 100%;
+    max-width: 700px;
+  }
+  .stat-card {
+    background: rgba(0,200,255,0.06);
+    border: 1px solid rgba(0,200,255,0.2);
+    border-radius: 12px;
+    padding: 20px 12px;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(22px, 4vw, 42px);
+    font-weight: 700;
+    color: #00c8ff;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: clamp(10px, 1.4vw, 13px);
+    color: rgba(255,255,255,0.55);
+    margin-top: 6px;
+    letter-spacing: 0.05em;
+    line-height: 1.4;
+  }
+
+  .feature-list {
+    display: flex; flex-direction: column; gap: 14px;
+    width: 100%; max-width: 620px;
+  }
+  .feature-item {
+    display: flex; align-items: center; gap: 14px;
+    background: rgba(255,255,255,0.03);
+    border-left: 3px solid #00c8ff;
+    padding: 12px 18px;
+    border-radius: 0 8px 8px 0;
+  }
+  .feature-icon {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: rgba(0,200,255,0.12);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 16px;
+  }
+  .feature-text { flex: 1; }
+  .feature-text strong {
+    display: block;
+    font-size: clamp(12px, 1.6vw, 16px);
+    color: #fff;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+  .feature-text span {
+    font-size: clamp(10px, 1.3vw, 13px);
+    color: rgba(255,255,255,0.5);
+  }
+
+  .cta-line {
+    font-size: clamp(11px, 1.5vw, 15px);
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .cta-domain {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(16px, 3vw, 30px);
+    color: #00c8ff;
+    border: 1px solid rgba(0,200,255,0.35);
+    padding: 12px 32px;
+    border-radius: 8px;
+    background: rgba(0,200,255,0.07);
+    letter-spacing: 0.08em;
+    animation: pulseGlow 2s ease-in-out infinite;
+  }
+  .cta-desc {
+    margin-top: 22px;
+    font-size: clamp(11px, 1.5vw, 15px);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    max-width: 500px;
+    line-height: 1.6;
+  }
+  .built-by {
+    margin-top: 26px;
+    font-size: clamp(10px, 1.3vw, 13px);
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.15em;
+  }
+
+  .progress-bar-wrap {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: rgba(255,255,255,0.06);
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #0066ff, #00c8ff);
+    width: 0%;
+    transition: width 0.1s linear;
+  }
+
+  .dots {
+    position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 7px;
+  }
+  .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    transition: background 0.3s;
+  }
+  .dot.active { background: #00c8ff; }
+
+  .hint {
+    position: absolute; bottom: 16px; right: 16px;
+    font-size: 11px; color: rgba(255,255,255,0.25);
+    letter-spacing: 0.1em;
+  }
+
+  .slide.active .anim-up {
+    animation: slideUp 0.5s ease both;
+  }
+  .slide.active .anim-up:nth-child(1) { animation-delay: 0.1s; }
+  .slide.active .anim-up:nth-child(2) { animation-delay: 0.25s; }
+  .slide.active .anim-up:nth-child(3) { animation-delay: 0.4s; }
+  .slide.active .anim-up:nth-child(4) { animation-delay: 0.55s; }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .drop-bg {
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    width: 60%;
+    opacity: 0.035;
+    pointer-events: none;
+  }
+</style>
+
+<div id="expo-root">
+  <div class="grid-bg"></div>
+  <div class="ripple"></div>
+  <div class="ripple"></div>
+  <div class="ripple"></div>
+
+  <div class="slides">
+
+    <!-- SLIDE 1: Hero -->
+    <div class="slide active" id="slide-0">
+      <svg class="drop-bg" viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M50 5 C50 5 10 55 10 75 C10 97 28 115 50 115 C72 115 90 97 90 75 C90 55 50 5 50 5Z" fill="#00c8ff"/>
+      </svg>
+      <div class="s1-logo anim-up">WGT</div>
+      <div class="s1-subtitle anim-up">Groundwater Monitor</div>
+      <div class="s1-tagline anim-up">Real-time DWLR data · Built for India</div>
+    </div>
+
+    <!-- SLIDE 2: What is DWLR -->
+    <div class="slide" id="slide-1">
+      <div class="slide-title anim-up">What is DWLR?</div>
+      <div class="slide-body anim-up">
+        Digital Water Level Recorders (DWLRs) are automated sensors deployed across aquifers to continuously measure groundwater depth — replacing manual well measurements with real-time, precision data.
+      </div>
+      <div class="pill-row anim-up">
+        <div class="pill">Hourly readings</div>
+        <div class="pill">India-WRIS data</div>
+        <div class="pill">CGWB sensors</div>
+        <div class="pill">Nationwide network</div>
+      </div>
+    </div>
+
+    <!-- SLIDE 3: Stats -->
+    <div class="slide" id="slide-2">
+      <div class="slide-title anim-up" style="margin-bottom:22px;">By the Numbers</div>
+      <div class="stats-grid">
+        <div class="stat-card anim-up">
+          <div class="stat-num">24/7</div>
+          <div class="stat-label">Live monitoring,<br>zero downtime</div>
+        </div>
+        <div class="stat-card anim-up">
+          <div class="stat-num">mbgl</div>
+          <div class="stat-label">Meters below ground<br>precision tracking</div>
+        </div>
+        <div class="stat-card anim-up">
+          <div class="stat-num">12mo</div>
+          <div class="stat-label">Forecast &amp; trend<br>analysis window</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 4: Features -->
+    <div class="slide" id="slide-3">
+      <div class="slide-title anim-up" style="margin-bottom:16px;">Platform Features</div>
+      <div class="feature-list">
+        <div class="feature-item anim-up">
+          <div class="feature-icon">📊</div>
+          <div class="feature-text">
+            <strong>Live Dashboard</strong>
+            <span>Real-time water level charts with hourly &amp; monthly views</span>
+          </div>
+        </div>
+        <div class="feature-item anim-up">
+          <div class="feature-icon">🎯</div>
+          <div class="feature-text">
+            <strong>Forecast &amp; Scenario Planning</strong>
+            <span>Simulate rainfall &amp; pumping impact on water levels</span>
+          </div>
+        </div>
+        <div class="feature-item anim-up">
+          <div class="feature-icon">🔔</div>
+          <div class="feature-text">
+            <strong>Smart Alerts</strong>
+            <span>Automated notifications for critical depletion thresholds</span>
+          </div>
+        </div>
+        <div class="feature-item anim-up">
+          <div class="feature-icon">📋</div>
+          <div class="feature-text">
+            <strong>Reports &amp; Policy Insights</strong>
+            <span>Exportable analysis for water administrators &amp; engineers</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 5: CTA -->
+    <div class="slide" id="slide-4">
+      <div class="cta-line anim-up">Explore the live platform</div>
+      <div class="cta-domain anim-up">groundwaterdwlr.vercel.app</div>
+      <div class="cta-desc anim-up">
+        Built for India's water administrators, field engineers, and policymakers.<br>
+        Smarter groundwater decisions — powered by real DWLR data.
+      </div>
+      <div class="built-by anim-up">DATA: India-WRIS · CGWB · Version 2.0.0</div>
+    </div>
+
+  </div>
+
+  <div class="progress-bar-wrap">
+    <div class="progress-bar" id="progress"></div>
+  </div>
+  <div class="dots" id="dots"></div>
+  <div class="hint" id="hint">tap to advance</div>
+</div>
+
+<script>
+const TOTAL = 5;
+const SLIDE_DURATION = 6000;
+const slides = document.querySelectorAll('.slide');
+const progressEl = document.getElementById('progress');
+const dotsEl = document.getElementById('dots');
+const hintEl = document.getElementById('hint');
+
+let current = 0;
+let startTime = null;
+let rafId = null;
+
+for (let i = 0; i < TOTAL; i++) {
+  const d = document.createElement('div');
+  d.className = 'dot' + (i === 0 ? ' active' : '');
+  dotsEl.appendChild(d);
+}
+
+function getDots() { return dotsEl.querySelectorAll('.dot'); }
+
+function goTo(idx) {
+  slides[current].classList.remove('active');
+  getDots()[current].classList.remove('active');
+  current = idx;
+  slides[current].classList.add('active');
+  getDots()[current].classList.add('active');
+  startTime = performance.now();
+  hintEl.textContent = current === TOTAL - 1 ? 'tap to restart' : 'tap to advance';
+}
+
+function tick(now) {
+  if (!startTime) startTime = now;
+  const elapsed = now - startTime;
+  const frac = Math.min(elapsed / SLIDE_DURATION, 1);
+  const globalFrac = (current + frac) / TOTAL;
+  progressEl.style.width = (globalFrac * 100) + '%';
+  if (frac >= 1) {
+    const next = (current + 1) % TOTAL;
+    goTo(next);
+    if (next === 0) progressEl.style.width = '0%';
+  }
+  rafId = requestAnimationFrame(tick);
+}
+
+rafId = requestAnimationFrame(tick);
+
+document.getElementById('expo-root').addEventListener('click', () => {
+  const next = (current + 1) % TOTAL;
+  if (next === 0) progressEl.style.width = '0%';
+  goTo(next);
+});
+</script>
